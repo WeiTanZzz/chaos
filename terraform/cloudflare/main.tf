@@ -31,3 +31,18 @@ resource "cloudflare_dns_record" "a" {
   ttl     = 1 # 1 = automatic
   proxied = var.proxied
 }
+
+resource "cloudflare_r2_bucket" "this" {
+  for_each = var.r2_buckets
+
+  account_id = var.cloudflare_account_id
+  name       = each.key
+  location   = each.value.location
+
+  lifecycle {
+    precondition {
+      condition     = var.cloudflare_account_id != ""
+      error_message = "Set cloudflare_account_id to create R2 buckets."
+    }
+  }
+}

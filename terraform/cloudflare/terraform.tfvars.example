@@ -13,3 +13,10 @@ zones = {
 }
 
 proxied = true
+
+# Optional private R2 buckets (needs an account ID and an API token with
+# "Workers R2 Storage: Edit").
+# cloudflare_account_id = "your-account-id"
+# r2_buckets = {
+#   "app-updates" = {}
+# }

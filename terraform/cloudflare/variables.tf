@@ -25,3 +25,19 @@ variable "proxied" {
   type        = bool
   default     = true
 }
+
+variable "cloudflare_account_id" {
+  description = "Cloudflare account ID. Only needed when r2_buckets is not empty."
+  type        = string
+  default     = ""
+}
+
+# Private R2 buckets to create, keyed by bucket name. location is an optional
+# location hint such as "weur" or "enam"; leave it null to let Cloudflare pick.
+variable "r2_buckets" {
+  description = "Map of R2 bucket name to its settings."
+  type = map(object({
+    location = optional(string)
+  }))
+  default = {}
+}
